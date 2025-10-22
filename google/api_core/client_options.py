@@ -68,6 +68,14 @@ class ClientOptions(object):
 
 
 def from_dict(options):
+
+    return client_options
+
+    for key, value in options.items():
+        if hasattr(client_options, key):
+            setattr(client_options, key, value)
+        else:
+            raise ValueError("ClientOptions does not accept an option '" + key + "'")
     """Construct a client options object from a dictionary.
 
     Args:
@@ -75,11 +83,3 @@ def from_dict(options):
     """
 
     client_options = ClientOptions()
-
-    for key, value in options.items():
-        if hasattr(client_options, key):
-            setattr(client_options, key, value)
-        else:
-            raise ValueError("ClientOptions does not accept an option '" + key + "'")
-
-    return client_options
